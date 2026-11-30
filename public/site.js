@@ -1,4 +1,6 @@
 import "./estimate-form.js";
+import { trackPhoneLinks } from "./conversion-analytics.js";
+trackPhoneLinks();
 const menu = document.querySelector(".menu-toggle"),
   nav = document.querySelector("#main-nav");
 menu.hidden = false;

@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 import {render} from '../../src/templates.mjs';
-for(const width of [375,1280])test(`production form layout and guarded submissions at ${width}px`,async({page})=>{
+for(const width of [375,1280])test(`production form layout and guarded submissions at ${width}px`,async({page},testInfo)=>{
  await page.setViewportSize({width,height:900});
  await page.route('**/request-estimate/',route=>route.fulfill({contentType:'text/html',body:render('/request-estimate/',{production:true,emailIntake:true,siteUrl:'https://www.truecrafthomeimprovement.com'})}));
  // Keep the Google network request mocked; read the local dataLayer queue instead.
@@ -17,5 +17,5 @@ for(const width of [375,1280])test(`production form layout and guarded submissio
  await page.locator('#send-estimate').click();await expect(page.getByRole('status')).toContainText('Inbox delivery');await expect(page.locator('#send-estimate')).toBeDisabled();
  await page.locator('#estimate-request').evaluate(f=>f.requestSubmit());expect(requests).toBe(2);expect(keys[0]).toBe(keys[1]);expect(await analyticsEvents()).toEqual([['event','estimate_request_accepted']]);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
- await page.screenshot({path:`/workspace/truecraft-email-review/public-form-${width}.png`,fullPage:true});
+ await page.screenshot({path:testInfo.outputPath(`public-form-${width}.png`),fullPage:true});
 });

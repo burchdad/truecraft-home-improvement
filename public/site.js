@@ -231,3 +231,18 @@ document.querySelectorAll('[data-finish-study]').forEach(study=>{
     buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
   }));
 });
+
+const conciergeRoot=document.querySelector('[data-concierge]');
+if(conciergeRoot){
+ const launcher=conciergeRoot.querySelector('[data-concierge-launch]');
+ let instance=null,loading=false;
+ launcher.addEventListener('click',async e=>{
+   e.preventDefault();
+   if(instance){instance.toggle();return;}
+   if(loading)return;
+   loading=true;launcher.setAttribute('aria-busy','true');
+   try{const {mountConcierge}=await import('./concierge.js');instance=mountConcierge(conciergeRoot);instance.open();}
+   catch{location.assign(launcher.href);}
+   finally{loading=false;launcher.removeAttribute('aria-busy');}
+ });
+}

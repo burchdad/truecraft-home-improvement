@@ -7,7 +7,19 @@ if(form){
  const method=form.elements.method,contact=form.elements.contact;
  let pending=false, key=null, fingerprint=null, confirmed=false;
  method.addEventListener('change',()=>{contact.value='';contact.type=method.value==='email'?'email':'tel';contact.autocomplete=contact.type;document.querySelector('label[for="contact"]').textContent=method.value==='email'?'Email address':'Phone number';});
- const project=new URLSearchParams(location.search).get('project');if(projectTypes.includes(project))form.elements.project.value=project;
+ const params=new URLSearchParams(location.search),project=params.get('project');if(projectTypes.includes(project))form.elements.project.value=project;
+ const scopeNames={kitchen:'Kitchen remodeling',bathroom:'Bathroom remodeling',interior:'Interior improvements',outdoor:'Porches & decks',fencing:'Fencing & wood staining',other:'Other project'};
+ const scopes={kitchen:'kitchens-bathrooms',bathroom:'kitchens-bathrooms',interior:'interiors',outdoor:'exteriors',fencing:'exteriors',other:'other'};
+ const timings={soon:'Within 30 days',months:'1–3 months',later:'3+ months',exploring:'Still exploring'};
+ const budgets={under5:'Under $5,000','5to15':'$5,000–$15,000','15to30':'$15,000–$30,000','30plus':'$30,000+',unsure:''};
+ let plan={};try{const saved=sessionStorage.getItem('truecraft-concierge-plan');sessionStorage.removeItem('truecraft-concierge-plan');if(saved){const parsed=JSON.parse(saved);if(parsed&&parsed.project===project)plan=parsed;}}catch{}
+ const {scope,timing,budget}=plan;
+ if(Object.hasOwn(timings,timing)&&!form.elements.timeframe.value)form.elements.timeframe.value=timings[timing];
+ if(Object.hasOwn(scopeNames,scope)&&scopes[scope]===project&&!form.elements.description.value){
+  const summary=['Project interest: '+scopeNames[scope]];
+  if(Object.hasOwn(budgets,budget)&&budgets[budget])summary.push('Planning budget: '+budgets[budget]);
+  form.elements.description.value=summary.join('\n')+'\n\nProject details: ';
+ }
  function validate(){
   const raw=Object.fromEntries(new FormData(form));
   const {errors,data}=validateEstimateRequest(raw);

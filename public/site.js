@@ -140,9 +140,9 @@ if (projectCarousel) {
   const count = controls.querySelector('[data-project-count]');
   const status = projectCarousel.querySelector('[data-project-status]');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let running = !reduceMotion.matches, timer, visible = false;
+  let running = !reduceMotion.matches, timer, visible = false, touching = false;
   const max = () => Math.max(0, track.scrollWidth - track.clientWidth);
-  const step = () => (slides[1]?.offsetLeft - slides[0]?.offsetLeft) || slides[0].getBoundingClientRect().width;
+  const step = () => slides[1] ? slides[1].getBoundingClientRect().left - slides[0].getBoundingClientRect().left : slides[0].getBoundingClientRect().width;
   const index = () => Math.min(slides.length - 1, Math.round(track.scrollLeft / Math.max(1, step())));
   const format = n => String(n).padStart(2, '0');
   function sync() { count.textContent = format(index()+1) + ' / ' + format(slides.length); }
@@ -153,15 +153,18 @@ if (projectCarousel) {
     if (announce) status.textContent = 'Showing projects from ' + format(Math.min(slides.length, Math.round(destination / Math.max(1, step())) + 1)) + ' of ' + slides.length;
   }
   function stop() { clearInterval(timer); }
-  function restart() { stop(); if (running && visible && !document.hidden && !projectCarousel.matches(':hover, :focus-within')) timer = setInterval(() => move(1), 5500); }
+  function restart() { stop(); if (running && visible && !document.hidden && !touching && !track.matches(':focus-within')) timer = setInterval(() => move(1), 2600); }
   function label() {play.textContent=running?'Pause':'Play';play.setAttribute('aria-label',running?'Pause project slideshow':'Play project slideshow');}
   controls.hidden=false; label(); sync();
   controls.querySelectorAll('[data-project-move]').forEach(b=>b.addEventListener('click',()=>move(Number(b.dataset.projectMove),true)));
   play.addEventListener('click',()=>{running=!running;label();restart();});
   track.addEventListener('scroll',sync,{passive:true});
   track.addEventListener('keydown',e=>{if(e.target===track && ['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(e.key==='ArrowRight'?1:-1,true);}});
-  ['mouseenter','focusin','touchstart'].forEach(e=>projectCarousel.addEventListener(e,stop,{passive:true}));
-  ['mouseleave','focusout','touchend'].forEach(e=>projectCarousel.addEventListener(e,()=>queueMicrotask(restart),{passive:true}));
+  track.addEventListener('focusin',stop);
+  track.addEventListener('focusout',()=>queueMicrotask(restart));
+  track.addEventListener('touchstart',()=>{touching=true;stop();},{passive:true});
+  ['touchend','touchcancel'].forEach(e=>track.addEventListener(e,()=>{touching=false;restart();},{passive:true}));
+  track.addEventListener('wheel',restart,{passive:true});
   document.addEventListener('visibilitychange',restart);
   reduceMotion.addEventListener('change',e=>{if(e.matches){running=false;label();stop();}});
   if ('IntersectionObserver' in window) new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;restart();},{threshold:0.25}).observe(track);

@@ -6,6 +6,9 @@ export const business = {
   tel: "tel:+19032750361",
   base: "Tyler, Texas",
   established: "2021",
+  facebook: "https://www.facebook.com/p/TrueCraft-Home-Improvements-100063467111862/",
+  tiktok: "https://www.tiktok.com/@bo.frizzelltruecraft",
+  googleProfile: "https://maps.app.goo.gl/Kw2LZEqgUFz26bkq5",
   reviewDate: "October 19, 2026",
   reviewsUrl: "https://www.google.com/maps/place/TrueCraft+Home+Improvements+LLC/@32.212331,-95.555003,10z/data=!4m8!3m7!1s0x88e565b767eb47b7:0xecf931e13c3ce431!8m2!3d32.212331!4d-95.555003!9m1!1b1!16s%2Fg%2F11yfdxvk3k?hl=en&entry=ttu",
   maps: "https://www.google.com/maps/place/TrueCraft+Home+Improvements+LLC/@32.212331,-95.555003,10z/data=!3m1!4b1!4m6!3m5!1s0x88e565b767eb47b7:0xecf931e13c3ce431!8m2!3d32.212331!4d-95.555003!16s%2Fg%2F11yfdxvk3k?hl=en&entry=ttu",
@@ -36,15 +39,58 @@ export const services = [
     copy: "Have something else in mind? Describe your home improvement or repair project so we can discuss whether it is a fit.",
   },
 ];
+// Selected excerpts from public Google reviews, checked December 2, 2026.
 export const reviews = [
   {
-    quote: "His crew was professional, friendly, and a pleasure to work with.",
-    name: "Quence Miller",
+    "name": "Mike Kaufmann",
+    "quote": "They maintained great communication throughout the process of our shower remodel and went above and beyond exceeding our expectations.",
+    "rating": 5
   },
   {
-    quote: "They are prompt, dependable and professional!!",
-    name: "Larry Harper",
+    "name": "Cody Fuller",
+    "quote": "Trusting Bo and his crew with my home was one of the best decisions I’ve made.",
+    "rating": 5
   },
+  {
+    "name": "Lex Ticer",
+    "quote": "Their attention to detail, willingness to help, and dedication to getting the job done right really stand out.",
+    "rating": 5
+  },
+  {
+    "name": "Shondy Smith",
+    "quote": "Good quality work and we would use them again for this type of job!",
+    "rating": 5
+  },
+  {
+    "name": "Catherine Murray",
+    "quote": "Everything was completed within just a few days, and the quality is outstanding.",
+    "rating": 5
+  },
+  {
+    "name": "Quence Miller",
+    "quote": "His crew was professional, friendly, and a pleasure to work with.",
+    "rating": 5
+  },
+  {
+    "name": "Larry Harper",
+    "quote": "They are prompt, dependable and professional!!",
+    "rating": 5
+  },
+  {
+    "name": "Mark Aldridge",
+    "quote": "Always on time, good people. Communication great and their work even better.",
+    "rating": 5
+  },
+  {
+    "name": "Colton Allen",
+    "quote": "They did an outstanding job and had it done in a very timely manner.",
+    "rating": 5
+  },
+  {
+    "name": "JR Parrow",
+    "quote": "His attention to detail and care in getting the job done correctly with quality materials has been nothing short of amazing.",
+    "rating": 5
+  }
 ];
 export const roomProject = [
   { id: 26, title: "White-paneled room", category: "Interiors" },
@@ -176,3 +222,5 @@ routes.push(["/areas/", "Service Areas", `TrueCraft serves ${coverageText}. Base
 routes.push(["/blog/", "Remodeling Tips", "Plan your home improvement conversation: useful room details, project priorities and outdoor project questions for TrueCraft."]);
 
 for (const c of collections.categories) routes.push([`/our-work/${c.slug}/`, c.title + " Gallery", `Explore ${c.title.toLowerCase()} photographs supplied by TrueCraft Home Improvements, with matching views grouped for a closer look.`]);
+
+routes.push(["/project-videos/", "Project Videos", "Watch TrueCraft Home Improvements project videos and remodeling walkthroughs in East Texas."]);

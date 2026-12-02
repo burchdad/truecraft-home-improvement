@@ -40,7 +40,9 @@ test('architectural preview separates actual work from design inspiration',()=>{
  const videos=render("/project-videos/");
  assert.match(videos,/Mineola, TX project/);
  assert.match(html,/href="\/project-videos\/"/);
- assert.doesNotMatch(html,/facebook\.com\/plugins\/video/);
+ assert.equal((html.match(/facebook\.com\/plugins\/video/g)||[]).length,1);
+ assert.match(html,/arch-film-duet/);
+ assert.doesNotMatch(html,/class="arch-reels"/);
  assert.equal((html.match(/data-arch-compare/g)||[]).length,2);
  assert.equal((videos.match(/<iframe /g)||[]).length,13);
  for(const id of ["4583349265309375","2236097357327030","1141588791600390","1473817854588241","1691032528827902","1443268424279454","1670630617515170","1505507871082794","1571312287295353","1564976528255590","26326647770330239","2521029998315316","1324458256183042"]) assert.ok(videos.includes("https://www.facebook.com/reel/"+id));

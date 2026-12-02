@@ -419,3 +419,5 @@ body:not(.home-page){--ink:#242622;--paper:#f7f4ee;--ref-bg:#f7f4ee;--ref-tint:#
 .ref-footer .ref-social-links svg{width:18px;height:18px;flex:none}
 .arch-video-follow{margin-top:20px;color:#e0c7ae!important}
 @media(max-width:1200px){.ref-header-social{display:none}}
+
+.arch-video-social{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 24px}.arch-video-social .arch-video-follow{margin-top:16px}@media(max-width:1350px){.ref-header-tiktok{display:none}}

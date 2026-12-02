@@ -38,8 +38,8 @@ test('architectural preview separates actual work from design inspiration',()=>{
  assert.match(html,/href="\/project-videos\/"/);
  assert.doesNotMatch(html,/facebook\.com\/plugins\/video/);
  assert.equal((html.match(/data-arch-compare/g)||[]).length,2);
- assert.equal((videos.match(/<iframe /g)||[]).length,9);
- for(const id of ["4583349265309375","2236097357327030","1141588791600390","1473817854588241","1691032528827902","1443268424279454","1670630617515170","1505507871082794","1571312287295353"]) assert.ok(videos.includes("https://www.facebook.com/reel/"+id));
+ assert.equal((videos.match(/<iframe /g)||[]).length,13);
+ for(const id of ["4583349265309375","2236097357327030","1141588791600390","1473817854588241","1691032528827902","1443268424279454","1670630617515170","1505507871082794","1571312287295353","1564976528255590","26326647770330239","2521029998315316","1324458256183042"]) assert.ok(videos.includes("https://www.facebook.com/reel/"+id));
  assert.match(html,/href="\/areas\//);
  for(const asset of ['public/videos/truecraft-shower-tour.mp4','public/images/truecraft-concept-kitchen.webp','public/images/truecraft-shower-video-poster.webp','public/images/truecraft-service-kitchen-concept.webp']) assert.ok(fs.existsSync(new URL('../'+asset,import.meta.url)));
 });

@@ -176,3 +176,5 @@ routes.push(["/areas/", "Service Areas", `TrueCraft serves ${coverageText}. Base
 routes.push(["/blog/", "Remodeling Tips", "Plan your home improvement conversation: useful room details, project priorities and outdoor project questions for TrueCraft."]);
 
 for (const c of collections.categories) routes.push([`/our-work/${c.slug}/`, c.title + " Gallery", `Explore ${c.title.toLowerCase()} photographs supplied by TrueCraft Home Improvements, with matching views grouped for a closer look.`]);
+
+routes.push(["/project-videos/", "Project Videos", "Watch TrueCraft Home Improvements project videos and remodeling walkthroughs in East Texas."]);

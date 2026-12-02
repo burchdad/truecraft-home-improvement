@@ -133,51 +133,86 @@ if (reviewCarousel) {
 
 const projectCarousel = document.querySelector('.arch-showcase');
 if (projectCarousel) {
-  const track = projectCarousel.querySelector('.arch-photo-strip');
-  const slides = Array.from(track.children);
+  const viewport = projectCarousel.querySelector('.arch-photo-strip');
+  const slides = Array.from(viewport.children);
   const controls = projectCarousel.querySelector('.arch-carousel-controls');
   const play = controls.querySelector('[data-project-play]');
   const count = controls.querySelector('[data-project-count]');
   const status = projectCarousel.querySelector('[data-project-status]');
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let running = !reduceMotion.matches, timer, visible = false, touching = false;
-  const max = () => Math.max(0, track.scrollWidth - track.clientWidth);
-  const step = () => slides[1] ? slides[1].getBoundingClientRect().left - slides[0].getBoundingClientRect().left : slides[0].getBoundingClientRect().width;
-  const index = () => Math.min(slides.length - 1, Math.round(track.scrollLeft / Math.max(1, step())));
-  const format = n => String(n).padStart(2, '0');
-  function sync() { count.textContent = format(index()+1) + ' / ' + format(slides.length); }
-  function move(direction, announce = false) {
-    const x = track.scrollLeft, limit = max();
-    const destination = direction > 0 && x >= limit - 3 ? 0 : direction < 0 && x <= 3 ? limit : Math.min(limit, Math.max(0, x + direction * step()));
-    track.scrollTo({left:destination, behavior: reduceMotion.matches ? 'instant' : 'smooth'});
-    if (announce) status.textContent = 'Showing projects from ' + format(Math.min(slides.length, Math.round(destination / Math.max(1, step())) + 1)) + ' of ' + slides.length;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const rail = document.createElement('div');
+  rail.className='arch-carousel-rail';
+  slides.forEach(slide=>rail.append(slide));
+  const duplicates=slides.map(slide=>{
+    const clone=slide.cloneNode(true);clone.setAttribute('aria-hidden','true');clone.tabIndex=-1;
+    clone.querySelectorAll('img').forEach(img=>{img.alt='';img.loading='eager';});rail.append(clone);return clone;
+  });
+  viewport.append(rail);viewport.classList.add('arch-carousel-ready');
+  let running=!reduced.matches,visible=false,position=0,last=0,period=1,step=1,drag=null,manual=null,suppressClick=false;
+  const speed=36;
+  const wrap=x=>((x%period)+period)%period;
+  const index=()=>Math.floor((wrap(position)+step*.25)/step)%slides.length;
+  const format=n=>String(n).padStart(2,'0');
+  let lastIndex=-1;
+  function draw(){
+    rail.style.transform='translate3d('+(-wrap(position))+'px,0,0)';
+    const current=index();
+    if(current!==lastIndex){count.textContent=format(current+1)+' / '+format(slides.length);lastIndex=current;}
   }
-  function stop() { clearInterval(timer); }
-  function restart() { stop(); if (running && visible && !document.hidden && !touching && !track.matches(':focus-within')) timer = setInterval(() => move(1), 2600); }
-  function label() {play.textContent=running?'Pause':'Play';play.setAttribute('aria-label',running?'Pause project slideshow':'Play project slideshow');}
-  controls.hidden=false; label(); sync();
+  function measure(){const oldStep=step;step=slides[1].offsetLeft-slides[0].offsetLeft||slides[0].offsetWidth;period=duplicates[0].offsetLeft-slides[0].offsetLeft||step*slides.length;position=position/Math.max(1,oldStep)*step;position=wrap(position);draw();}
+  function label(){play.textContent=running?'Pause':'Play';play.setAttribute('aria-label',running?'Pause project slideshow':'Play project slideshow');}
+  function move(direction,announce=false){
+    const from=position;const target=Math.round(position/step)*step+direction*step;
+    manual={from,target,start:performance.now()};
+    if(reduced.matches){position=target;manual=null;draw();}
+    if(announce)status.textContent='Project '+format((Math.round(target/step)%slides.length+slides.length)%slides.length+1)+' of '+slides.length;
+  }
+  function frame(now){
+    const dt=Math.min((now-(last||now))/1000,.05);last=now;
+    if(manual){const t=Math.min((now-manual.start)/450,1);const eased=1-Math.pow(1-t,3);position=manual.from+(manual.target-manual.from)*eased;if(t===1){position=wrap(position);manual=null;}draw();}
+    else if(running&&visible&&!document.hidden&&!drag&&!viewport.matches(':focus-within')){position=wrap(position+speed*dt);draw();}
+    requestAnimationFrame(frame);
+  }
+  controls.hidden=false;measure();label();requestAnimationFrame(frame);
   controls.querySelectorAll('[data-project-move]').forEach(b=>b.addEventListener('click',()=>move(Number(b.dataset.projectMove),true)));
-  play.addEventListener('click',()=>{running=!running;label();restart();});
-  track.addEventListener('scroll',sync,{passive:true});
-  track.addEventListener('keydown',e=>{if(e.target===track && ['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(e.key==='ArrowRight'?1:-1,true);}});
-  track.addEventListener('focusin',stop);
-  track.addEventListener('focusout',()=>queueMicrotask(restart));
-  track.addEventListener('touchstart',()=>{touching=true;stop();},{passive:true});
-  ['touchend','touchcancel'].forEach(e=>track.addEventListener(e,()=>{touching=false;restart();},{passive:true}));
-  track.addEventListener('wheel',restart,{passive:true});
-  document.addEventListener('visibilitychange',restart);
-  reduceMotion.addEventListener('change',e=>{if(e.matches){running=false;label();stop();}});
-  if ('IntersectionObserver' in window) new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;restart();},{threshold:0.25}).observe(track);
-  else {visible=true;restart();}
+  play.addEventListener('click',()=>{running=!running;label();});
+  viewport.addEventListener('keydown',e=>{if(e.target===viewport&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(e.key==='ArrowRight'?1:-1,true);}});
+  viewport.addEventListener('focusin',e=>{const i=slides.indexOf(e.target);if(i>=0){position=i*step;manual=null;draw();}});
+  viewport.addEventListener('pointerdown',e=>{if(e.button!==0)return;manual=null;drag={x:e.clientX,y:e.clientY,position,id:e.pointerId,moved:false};});
+  viewport.addEventListener('pointermove',e=>{
+    if(!drag||drag.id!==e.pointerId)return;
+    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(!drag.moved&&Math.abs(dx)>7&&Math.abs(dx)>Math.abs(dy)){drag.moved=true;viewport.setPointerCapture(e.pointerId);}
+    if(drag.moved){position=wrap(drag.position-dx);draw();e.preventDefault();}
+  });
+  function finishDrag(){if(drag?.moved){suppressClick=true;setTimeout(()=>{suppressClick=false},300);}drag=null;}
+  viewport.addEventListener('pointerup',finishDrag);viewport.addEventListener('pointercancel',finishDrag);
+  viewport.addEventListener('click',e=>{if(suppressClick){e.preventDefault();e.stopPropagation();}},true);
+  reduced.addEventListener('change',e=>{if(e.matches){running=false;manual=null;label();}});
+  if('ResizeObserver' in window)new ResizeObserver(measure).observe(viewport);
+  else window.addEventListener('resize',measure);
+  if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;},{threshold:0.1}).observe(viewport);
+  else visible=true;
 }
 
 document.querySelectorAll('[data-arch-compare]').forEach(section=>{
   const range=section.querySelector('input[type="range"]');
   const stage=section.querySelector('.arch-compare-stage');
-  const control=section.querySelector('.arch-compare-control');
-  const sync=()=>{stage.style.setProperty('--reveal',range.value+'%');range.setAttribute('aria-valuetext',range.value+' percent before, '+(100-Number(range.value))+' percent after');};
+  const sync=()=>{stage.style.setProperty('--reveal',range.value+'%');range.setAttribute('aria-valuetext',range.value+' percent before or during work, '+(100-Number(range.value))+' percent completed');};
   range.addEventListener('input',sync);
-  section.classList.add('ready');control.hidden=false;sync();
+  section.classList.add('ready');range.hidden=false;sync();
+  // The visible centre handle follows the overlaid native range. Pointer capture
+  // maps direct dragging to the image width, including touch and mouse.
+  let pointer=null;
+  function setFromPointer(event){
+    const box=stage.getBoundingClientRect();
+    range.value=String(Math.round(Math.max(0,Math.min(100,(event.clientX-box.left)/box.width*100))));
+    sync();
+  }
+  range.addEventListener('pointerdown',e=>{if(e.button!==0)return;pointer=e.pointerId;range.setPointerCapture(pointer);setFromPointer(e);e.preventDefault();range.focus({preventScroll:true});});
+  range.addEventListener('pointermove',e=>{if(pointer===e.pointerId){setFromPointer(e);e.preventDefault();}});
+  function end(e){if(pointer===e.pointerId)pointer=null;}
+  range.addEventListener('pointerup',end);range.addEventListener('pointercancel',end);range.addEventListener('lostpointercapture',end);
 });
 
 document.querySelectorAll('[data-finish-study]').forEach(study=>{
@@ -191,24 +226,3 @@ document.querySelectorAll('[data-finish-study]').forEach(study=>{
     buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
   }));
 });
-
-const reels=document.querySelector('.arch-reels');
-if(reels){
-  const viewer=reels.querySelector('.arch-reel-viewer');
-  const frame=reels.querySelector('[data-reel-frame]');
-  const title=reels.querySelector('[data-reel-title]');
-  const link=reels.querySelector('[data-reel-link]');
-  let activeButton;
-  reels.querySelectorAll('[data-reel-id]').forEach((button,i)=>{
-    button.hidden=false;
-    button.addEventListener('click',()=>{
-      const url='https://www.facebook.com/reel/'+button.dataset.reelId;
-      const embed=new URL('https://www.facebook.com/plugins/video.php');
-      embed.searchParams.set('href',url);embed.searchParams.set('show_text','false');embed.searchParams.set('width','360');
-      const iframe=document.createElement('iframe');iframe.src=embed.href;iframe.title='TrueCraft project reel '+(i+1);iframe.allow='autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share';iframe.allowFullscreen=true;
-      frame.replaceChildren(iframe);title.textContent='Project reel '+(i+1);link.href=url;viewer.hidden=false;activeButton=button;
-      viewer.scrollIntoView({block:'nearest'});reels.querySelector('[data-reel-close]').focus();
-    });
-  });
-  reels.querySelector('[data-reel-close]').addEventListener('click',()=>{frame.replaceChildren();viewer.hidden=true;activeButton?.focus();});
-}

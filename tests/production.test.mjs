@@ -29,7 +29,7 @@ test('estimate actions preserve direct calling and the editorial planning journe
  }
  const home=render('/',{production:true,siteUrl});
  assert.match(home,/href="\/services\/kitchen-updates\/"/);
- assert.match(home,/href="\/request-estimate\/">Let’s talk about your project/);
+ assert.match(home,/href="\/request-estimate\/">Discuss your project/);
  assert.match(render('/request-estimate/',{production:true,siteUrl}),/What to have in mind/);
 });
 test('approved production intake is indexable, clear and email-only while preserving calls',()=>{

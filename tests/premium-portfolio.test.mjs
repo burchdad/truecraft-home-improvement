@@ -5,8 +5,9 @@ import {render} from '../src/templates.mjs';
 import {collections} from '../src/gallery-pages.mjs';
 test('featured work and navigation match owner-selected portfolio',()=>{
  const html=render('/');
- assert.match(html,/ed-premium-feature/);
- assert.match(html,/project-170-marble-look-shower-and-bath/);
+ assert.match(html,/arch-photo-strip/);
+ assert.match(html,/data-project-play/);
+ assert.match(html,/project-169-marble-look-shower-and-bath/);
  assert.doesNotMatch(html,/project-173-double-vanity\.jpg/);
  assert.match(html,/screened-porch-interior-december/);
  assert.match(html,/href="\/our-work\/"[^>]*>Our Work/);
@@ -21,4 +22,18 @@ test('new project galleries show real supplied photographs and accessible direct
  assert.match(render('/our-work/outdoors/'),/id="screened-porch-and-raised-deck"/);
  assert.match(render('/our-work/kitchens/'),/id="white-cabinetry-and-island-kitchen"/);
  assert.match(render('/our-work/bathrooms/'),/marble-look-shower-and-bath/);
+});
+
+test('architectural preview separates actual work from design inspiration',()=>{
+ const html=render('/');
+ assert.match(html,/truecraft-shower-tour\.mp4/);
+ assert.match(html,/interior-work-in-progress/);
+ assert.match(html,/project-118-living-room-with-built-in-shelving/);
+ assert.match(html,/different viewpoints/);
+ assert.match(html,/AI-generated inspiration, not completed TrueCraft projects/);
+ assert.match(html,/data-finish-study/);
+ assert.match(html,/data-arch-compare/);
+ for(const id of ["4583349265309375","2236097357327030","1141588791600390","1473817854588241"]) assert.ok(html.includes("https://www.facebook.com/reel/"+id));
+ assert.match(html,/href="\/areas\//);
+ for(const asset of ['public/videos/truecraft-shower-tour.mp4','public/images/truecraft-concept-kitchen.webp','public/images/truecraft-shower-video-poster.webp']) assert.ok(fs.existsSync(new URL('../'+asset,import.meta.url)));
 });

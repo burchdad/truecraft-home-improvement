@@ -170,3 +170,45 @@ if (projectCarousel) {
   if ('IntersectionObserver' in window) new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;restart();},{threshold:0.25}).observe(track);
   else {visible=true;restart();}
 }
+
+document.querySelectorAll('[data-arch-compare]').forEach(section=>{
+  const range=section.querySelector('input[type="range"]');
+  const stage=section.querySelector('.arch-compare-stage');
+  const control=section.querySelector('.arch-compare-control');
+  const sync=()=>{stage.style.setProperty('--reveal',range.value+'%');range.setAttribute('aria-valuetext',range.value+' percent before, '+(100-Number(range.value))+' percent after');};
+  range.addEventListener('input',sync);
+  section.classList.add('ready');control.hidden=false;sync();
+});
+
+document.querySelectorAll('[data-finish-study]').forEach(study=>{
+  const labels={oak:'Warm oak · cream stone · bronze hardware',walnut:'Rich walnut · pale gray stone · bronze hardware',sage:'Soft sage · warm ivory stone · bronze hardware'};
+  const visual=study.querySelector('.arch-finish-visual');
+  const status=study.querySelector('.arch-finish-status');
+  const buttons=Array.from(study.querySelectorAll('[data-finish]'));
+  buttons.forEach(button=>button.addEventListener('click',()=>{
+    visual.dataset.palette=button.dataset.finish;
+    status.textContent=labels[button.dataset.finish];
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  }));
+});
+
+const reels=document.querySelector('.arch-reels');
+if(reels){
+  const viewer=reels.querySelector('.arch-reel-viewer');
+  const frame=reels.querySelector('[data-reel-frame]');
+  const title=reels.querySelector('[data-reel-title]');
+  const link=reels.querySelector('[data-reel-link]');
+  let activeButton;
+  reels.querySelectorAll('[data-reel-id]').forEach((button,i)=>{
+    button.hidden=false;
+    button.addEventListener('click',()=>{
+      const url='https://www.facebook.com/reel/'+button.dataset.reelId;
+      const embed=new URL('https://www.facebook.com/plugins/video.php');
+      embed.searchParams.set('href',url);embed.searchParams.set('show_text','false');embed.searchParams.set('width','360');
+      const iframe=document.createElement('iframe');iframe.src=embed.href;iframe.title='TrueCraft project reel '+(i+1);iframe.allow='autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share';iframe.allowFullscreen=true;
+      frame.replaceChildren(iframe);title.textContent='Project reel '+(i+1);link.href=url;viewer.hidden=false;activeButton=button;
+      viewer.scrollIntoView({block:'nearest'});reels.querySelector('[data-reel-close]').focus();
+    });
+  });
+  reels.querySelector('[data-reel-close]').addEventListener('click',()=>{frame.replaceChildren();viewer.hidden=true;activeButton?.focus();});
+}

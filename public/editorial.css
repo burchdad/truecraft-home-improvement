@@ -197,3 +197,18 @@ body:not(.home-page){--ink:#242622;--paper:#f7f4ee;--ref-bg:#f7f4ee;--ref-tint:#
 .ref-footer h2,.ref-footer strong,.ref-footer .ref-brand small,.ref-footer a,.ref-footer p,.ref-footer span{color:#f4eee5!important}
 .ref-footer-bottom{background:#181715!important}
 @media(max-width:800px){.home-page .ed-hero{min-height:540px}.home-page .ed-hero::after{background:#191715a6}.arch-showcase-head{align-items:start;flex-direction:column}.arch-photo-strip{grid-template-columns:repeat(4,75%);overflow-x:auto;scroll-snap-type:x mandatory}.arch-photo-strip>a{scroll-snap-align:start}.arch-services{padding:58px 0}.arch-section-head,.arch-philosophy{grid-template-columns:1fr;gap:25px}.arch-service-grid{grid-template-columns:1fr;gap:14px}.arch-service-grid picture{aspect-ratio:5/4}.arch-philosophy{padding-block:58px}.ed-process{padding-block:10px 60px}.arch-family .ed-family{display:flex;flex-direction:column;padding-block:52px}.arch-family .ed-family img{order:2}.home-page .crew-section{padding-block:55px}.home-page .ed-cta .ed-text{margin:15px 0 0;display:block}.ref-header #main-nav{background:#211f1d!important}}
+
+/* Curated project carousel: a continuous, browseable portfolio instead of a static grid. */
+.arch-photo-strip{display:flex;gap:7px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#a58b69 #211f1d}
+.arch-photo-strip>a{flex:0 0 clamp(270px,28vw,390px);min-width:0;scroll-snap-align:start}
+.arch-photo-strip picture{aspect-ratio:4/5}
+.arch-photo-strip>a>span:not(.sr-only){position:absolute;bottom:0;left:0;right:0;padding:50px 20px 20px;background:linear-gradient(transparent,#171513e0);font-size:15px;letter-spacing:.045em}
+.arch-photo-strip>a>span.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0)}
+.arch-photo-strip>a:focus-visible{outline-offset:-4px;z-index:2}
+.arch-carousel-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px 24px}
+.arch-carousel-note{color:#c7b9a7;font-size:12px;letter-spacing:.06em}
+.arch-carousel-controls:not([hidden]){display:flex;align-items:center;gap:12px}
+.arch-carousel-controls button{border:1px solid #85735f;background:transparent;color:#f4eee5;min-height:44px;min-width:44px;padding:8px 12px;cursor:pointer;font:500 14px 'Source Sans 3',Arial,sans-serif}
+.arch-carousel-controls button:hover{background:#e0c7ae;color:#211f1d}
+.arch-carousel-controls span{font-size:12px;color:#e0c7ae;white-space:nowrap}
+@media(max-width:800px){.arch-photo-strip>a{flex-basis:76%}.arch-carousel-footer{flex-wrap:wrap}.arch-carousel-note{width:100%}.arch-carousel-controls:not([hidden]){margin-left:auto}.arch-photo-strip>a>span:not(.sr-only){padding:40px 16px 16px}}

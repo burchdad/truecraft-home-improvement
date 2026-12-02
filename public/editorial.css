@@ -266,7 +266,7 @@ body:not(.home-page){--ink:#242622;--paper:#f7f4ee;--ref-bg:#f7f4ee;--ref-tint:#
 @media(max-width:800px){.arch-inspiration{padding-block:55px}.arch-finish-study{grid-template-columns:1fr;gap:20px}.arch-render figcaption{padding:12px}.arch-finish-visual{padding:15px}}
 
 .arch-reels{background:#211f1d;padding-block:68px;border-bottom:1px solid #665744}
-.arch-reel-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.arch-reel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .arch-reel{min-height:190px;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:18px;border:1px solid #665744;background:linear-gradient(145deg,#39322a,#1b1917)}
 .arch-reel-index{color:#d1b28a;font-size:11px;letter-spacing:.16em}
 .arch-reel a{display:flex;flex-direction:column;gap:18px;color:#f4eee5;font-size:15px;min-height:85px;justify-content:center}

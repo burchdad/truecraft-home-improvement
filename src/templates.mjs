@@ -107,7 +107,7 @@ function servicePage(service) {
 }
 function structuredData(siteUrl, service) {
   const origin = siteUrl || PRODUCTION_ORIGIN;
-  const provider = {"@type": "HomeAndConstructionBusiness", "@id": `${origin}/#business`, name: b.name, url: origin, telephone: "+19032750361", email: "texastruecrafthomes@gmail.com", image: `${origin}/images/truecraft-authentic-logo-facebook.jpg`, areaServed: coverageSchema, sameAs: [b.facebook, b.googleProfile]};
+  const provider = {"@type": "HomeAndConstructionBusiness", "@id": `${origin}/#business`, name: b.name, url: origin, telephone: "+19032750361", email: "texastruecrafthomes@gmail.com", image: `${origin}/images/truecraft-authentic-logo-facebook.jpg`, areaServed: coverageSchema, sameAs: [b.facebook, b.tiktok, b.googleProfile]};
   const graph = [provider, {"@type": "WebSite", "@id": `${origin}/#website`, url: origin, name: b.name, publisher: {"@id": provider["@id"]}}];
   if (service) {
     const url = `${origin}/services/${service.slug}/`;

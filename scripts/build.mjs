@@ -25,6 +25,7 @@ await fs.rm("dist", { recursive: true, force: true });
 await fs.mkdir("dist", { recursive: true });
 await fs.cp("public", "dist", { recursive: true });
 await build({entryPoints:["public/email-only-botid-entry.js"],outfile:"dist/email-only-botid.js",bundle:true,format:"esm",minify:true});
+await build({entryPoints:["src/kitchen-3d.mjs"],outfile:"dist/kitchen-3d.js",bundle:true,format:"esm",minify:true});
 for (const [path] of routes) {
   await fs.mkdir(`dist${path}`, { recursive: true });
   await fs.writeFile(`dist${path}index.html`, render(path, { siteUrl, production, emailVerification, emailIntake }));

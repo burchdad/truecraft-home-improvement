@@ -11,7 +11,7 @@ test('production is indexable, canonical and call-only',()=>{
  assert.match(html,/tel:\+19032750361/);
  }
  assert.match(render('/',{production:true,siteUrl}),/Read Google reviews for TrueCraft Home Improvements/);
- assert.match(render('/',{production:true,siteUrl}),/Quence Miller · Google review/);
+ assert.match(render('/',{production:true,siteUrl}),/Quence Miller<\/strong><p>Google review · Excerpt/);
  assert.match(render('/404/',{production:true,siteUrl}),/noindex, nofollow/);
 });
 test('default preview retains noindex and disconnected form',()=>{

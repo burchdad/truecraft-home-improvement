@@ -32,6 +32,10 @@ test('architectural preview separates actual work from design inspiration',()=>{
  assert.match(html,/different viewpoints/);
  assert.match(html,/AI-generated inspiration, not completed TrueCraft projects/);
  assert.match(html,/data-finish-study/);
+ assert.match(html,/data-kitchen-view/);
+ assert.match(html,/src="\/kitchen-3d\.js"/);
+ assert.match(html,/data-kitchen-reset/);
+ assert.doesNotMatch(html,/CONCEPT 01 \/ WARM MODERN/);
  assert.match(html,/data-arch-compare/);
  const videos=render("/project-videos/");
  assert.match(videos,/Mineola, TX project/);

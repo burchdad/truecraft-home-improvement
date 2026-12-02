@@ -33,7 +33,8 @@ test('architectural preview separates actual work from design inspiration',()=>{
  assert.match(html,/AI-generated inspiration, not completed TrueCraft projects/);
  assert.match(html,/data-finish-study/);
  assert.match(html,/data-arch-compare/);
- for(const id of ["4583349265309375","2236097357327030","1141588791600390","1473817854588241"]) assert.ok(html.includes("https://www.facebook.com/reel/"+id));
+ assert.match(html,/MINEOLA, TX/);
+ for(const id of ["4583349265309375","2236097357327030","1141588791600390","1473817854588241","1691032528827902","1443268424279454","1670630617515170","1505507871082794","1571312287295353"]) assert.ok(html.includes("https://www.facebook.com/reel/"+id));
  assert.match(html,/href="\/areas\//);
  for(const asset of ['public/videos/truecraft-shower-tour.mp4','public/images/truecraft-concept-kitchen.webp','public/images/truecraft-shower-video-poster.webp']) assert.ok(fs.existsSync(new URL('../'+asset,import.meta.url)));
 });

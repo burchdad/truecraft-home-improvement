@@ -2324,5 +2324,53 @@
       1600
     ],
     "alt": "A person working with equipment beside a wood privacy fence."
+  },
+  {
+    "id": 3001,
+    "slug": "screened-porch-interior-december",
+    "width": 878,
+    "height": 2048,
+    "alt": "Screened porch with vaulted wood ceiling, skylight, fan, seating and gray decking.",
+    "widths": [
+      480,
+      878
+    ],
+    "framing": "portrait"
+  },
+  {
+    "id": 3002,
+    "slug": "screened-porch-open-deck-december",
+    "width": 878,
+    "height": 2048,
+    "alt": "Gray deck with white railing and seating overlooking a wooded lakeside setting.",
+    "widths": [
+      480,
+      878
+    ],
+    "framing": "landscape"
+  },
+  {
+    "id": 3003,
+    "slug": "screened-porch-stairs-december",
+    "width": 878,
+    "height": 2048,
+    "alt": "White-railed stairs and elevated screened porch viewed from a stone path.",
+    "widths": [
+      480,
+      878
+    ],
+    "framing": "portrait"
+  },
+  {
+    "id": 3004,
+    "slug": "screened-porch-exterior-december",
+    "width": 878,
+    "height": 2048,
+    "alt": "Elevated screened porch and adjoining deck viewed from outside.",
+    "widths": [
+      480,
+      878
+    ],
+    "framing": "portrait"
   }
 ]

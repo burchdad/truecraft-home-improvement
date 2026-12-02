@@ -124,7 +124,7 @@ export const routes = [
 
 export const servicePages = [
   {
-    slug: "kitchen-updates", group: "kitchens-bathrooms", title: "Kitchen updates", photo: 25,
+    slug: "kitchen-updates", group: "kitchens-bathrooms", title: "Kitchen updates", photo: 10,
     description: `Plan kitchen remodeling and updates with TrueCraft, serving ${coverageText}. Explore kitchen photos and discuss scope, materials and an estimate.`,
     intro: `Start with what you want to change about the kitchen you use every day. TrueCraft works with homeowners on kitchen updates in ${coverageText}.`,
     heading: "A clearer starting point for your kitchen",
@@ -133,7 +133,7 @@ export const servicePages = [
     question: "Do I need a complete plan before calling?", answer: "No. You can start with the room and the changes you have in mind. Bo can discuss your priorities and the next steps for an estimate; pricing and availability are confirmed separately."
   },
   {
-    slug: "bathroom-updates", group: "kitchens-bathrooms", title: "Bathroom updates", photo: 15,
+    slug: "bathroom-updates", group: "kitchens-bathrooms", title: "Bathroom updates", photo: 1170,
     description: `Plan bathroom remodeling and updates with TrueCraft, serving ${coverageText}. View bathroom projects and discuss your room, priorities and estimate.`,
     intro: `A bathroom update starts with understanding the room and what you want to improve. Talk with TrueCraft about your bathroom project in ${coverageText}.`,
     heading: "Plan around the room you have",
@@ -151,7 +151,7 @@ export const servicePages = [
     question: "Should I describe damage before asking about a finish?", answer: "Yes. Explain what you see and whether it has happened before. That context helps the project conversation; the appropriate scope must be assessed before work is agreed."
   },
   {
-    slug: "porches-decks", group: "exteriors", title: "Porches & decks", photo: 31,
+    slug: "porches-decks", group: "exteriors", title: "Porches & decks", photo: 3001,
     description: `Explore porch and deck projects with TrueCraft, serving ${coverageText}. Discuss your outdoor space, ideas and project scope.`,
     intro: `Talk with TrueCraft about the porch or deck you have in mind for your home in ${coverageText}.`,
     heading: "Think through how you use your outdoor space",

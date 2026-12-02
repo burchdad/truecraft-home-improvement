@@ -36,15 +36,58 @@ export const services = [
     copy: "Have something else in mind? Describe your home improvement or repair project so we can discuss whether it is a fit.",
   },
 ];
+// Selected excerpts from public Google reviews, checked December 2, 2026.
 export const reviews = [
   {
-    quote: "His crew was professional, friendly, and a pleasure to work with.",
-    name: "Quence Miller",
+    "name": "Mike Kaufmann",
+    "quote": "They maintained great communication throughout the process of our shower remodel and went above and beyond exceeding our expectations.",
+    "rating": 5
   },
   {
-    quote: "They are prompt, dependable and professional!!",
-    name: "Larry Harper",
+    "name": "Cody Fuller",
+    "quote": "Trusting Bo and his crew with my home was one of the best decisions I’ve made.",
+    "rating": 5
   },
+  {
+    "name": "Lex Ticer",
+    "quote": "Their attention to detail, willingness to help, and dedication to getting the job done right really stand out.",
+    "rating": 5
+  },
+  {
+    "name": "Shondy Smith",
+    "quote": "Good quality work and we would use them again for this type of job!",
+    "rating": 5
+  },
+  {
+    "name": "Catherine Murray",
+    "quote": "Everything was completed within just a few days, and the quality is outstanding.",
+    "rating": 5
+  },
+  {
+    "name": "Quence Miller",
+    "quote": "His crew was professional, friendly, and a pleasure to work with.",
+    "rating": 5
+  },
+  {
+    "name": "Larry Harper",
+    "quote": "They are prompt, dependable and professional!!",
+    "rating": 5
+  },
+  {
+    "name": "Mark Aldridge",
+    "quote": "Always on time, good people. Communication great and their work even better.",
+    "rating": 5
+  },
+  {
+    "name": "Colton Allen",
+    "quote": "They did an outstanding job and had it done in a very timely manner.",
+    "rating": 5
+  },
+  {
+    "name": "JR Parrow",
+    "quote": "His attention to detail and care in getting the job done correctly with quality materials has been nothing short of amazing.",
+    "rating": 5
+  }
 ];
 export const roomProject = [
   { id: 26, title: "White-paneled room", category: "Interiors" },

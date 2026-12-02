@@ -130,3 +130,70 @@ h1,h2,h3{font-family:'Baskerville','Palatino Linotype',Georgia,serif!important;l
 .ref-footer-bottom span{color:#f7f4ee!important}
 @media(max-width:1100px){.ref-header #main-nav{gap:0}.ref-header #main-nav>a,.ref-dropdown-heading>a{padding-inline:8px}.editorial .ed-wrap{width:calc(100% - 64px)}.studio-hero{grid-template-columns:44% 56%}.studio-hero .ed-hero-copy{padding:40px 28px}.studio-hero h1{font-size:clamp(42px,5.6vw,64px)}}
 @media(max-width:800px){.editorial .ed-wrap{width:calc(100% - 40px)}.ref-nav-row{min-height:72px;padding-inline:20px}.studio-hero{display:flex;flex-direction:column;min-height:0;padding:0}.studio-hero .ed-hero-copy{padding:40px 24px 44px}.studio-index{margin-bottom:35px}.studio-hero h1{font-size:clamp(44px,10vw,64px)}.studio-hero-image{min-height:0;aspect-ratio:6/5}.studio-hero-image figcaption{font-size:9px;padding:10px 12px}.ed-intro{display:block;padding-block:64px}.ed-intro h2{margin-bottom:22px}.ed-work .ed-heading{margin-bottom:24px}.ed-premium-feature .ed-feature-photo{gap:8px}.ed-premium-feature .ed-feature-caption{display:block;padding:18px 0}.ed-premium-grid{grid-template-columns:1fr;gap:35px}.ed-premium-grid>a:nth-child(n){margin-top:0}.ed-premium-grid>a:not(:last-child){padding-bottom:22px;border-bottom:1px solid #d6cec1}.ed-services{grid-template-columns:1fr;min-height:0}.ed-services>img{width:100%;height:300px}.ed-services>div{padding:42px 24px;grid-column:1}.ed-family,.ed-process{padding-block:65px}.ed-reviews,.ed-cta{padding-block:60px}.ed-cta .ed-text{display:inline-block;margin-left:0}}
+
+/* Architectural luxury: TrueCraft's own dark, photography-forward visual identity. */
+:root{--ink:#f4eee5;--paper:#211f1d;--gold:#d1b28a;--ref-bg:#211f1d;--ref-tint:#302d29;--ref-border:#62584d;--ref-brown:#f4eee5;--ref-dark:#181715;--ref-button:#e0c7ae;--ref-muted:#d3c9bc;--ref-amber:#e0c7ae}
+body{background:var(--paper);color:var(--ink)}
+/* Keep interior pages readable with the existing light content treatment. */
+body:not(.home-page){--ink:#242622;--paper:#f7f4ee;--ref-bg:#f7f4ee;--ref-tint:#eee9df;--ref-border:#d6cec1;--ref-brown:#242622;--ref-muted:#575952;background:#f7f4ee;color:#242622}
+.ref-header{background:#211f1d;border-color:#62584d;color:#f4eee5}
+.ref-header .ref-brand strong,.ref-header .ref-brand small,.ref-header #main-nav>a,.ref-header .ref-dropdown-heading>a{color:#f4eee5!important}
+.ref-header .ref-phone-button{background:#e0c7ae!important;color:#211f1d!important;border-color:#e0c7ae!important}
+.ref-header .ref-submenu{background:#302d29;color:#f4eee5;border-color:#62584d}
+.ref-header .ref-submenu a{color:#f4eee5}
+.ref-header #main-nav{background:#211f1d}
+.ref-header .menu-toggle{color:#f4eee5!important;background:transparent!important}
+.home-page .editorial{background:#211f1d;color:#f4eee5}
+.home-page .editorial h1,.home-page .editorial h2,.home-page .editorial h3{color:inherit}
+.home-page .editorial h1 em,.home-page .editorial h2 em{color:#d1b28a}
+.home-page .editorial .eyebrow{color:#d1b28a;letter-spacing:.2em}
+.home-page .ed-hero{min-height:clamp(540px,63vh,690px);border-bottom:3px solid #c8a16e}
+.home-page .ed-hero::after{background:linear-gradient(90deg,#191715e0 0%,#19171592 40%,#19171514 85%)}
+.home-page .ed-hero h1{color:#fff;font-size:clamp(48px,5.8vw,86px)}
+.ed-button{background:#e0c7ae;color:#211f1d!important;border-color:#e0c7ae}
+.arch-showcase{padding:32px 0 0;background:#181715}
+.arch-showcase-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:20px}
+.arch-showcase-head p{margin:0}
+.arch-photo-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.arch-photo-strip>a{position:relative;display:block;overflow:hidden;background:#302d29}
+.arch-photo-strip picture,.arch-service-grid picture{display:block;aspect-ratio:4/5;overflow:hidden;position:relative}
+.arch-photo-strip picture:not(.photo-framed) img,.arch-service-grid picture:not(.photo-framed) img,.arch-philosophy-img img{width:100%;height:100%;object-fit:cover;display:block}
+.arch-photo-strip picture.photo-framed,.arch-service-grid picture.photo-framed{aspect-ratio:4/5}
+.arch-photo-strip picture.photo-framed img,.arch-service-grid picture.photo-framed img{top:-41%}
+.arch-photo-strip>a>span{position:absolute;bottom:0;left:0;right:0;padding:32px 16px 16px;background:linear-gradient(transparent,#171513c9);color:#fff;font-size:13px;letter-spacing:.08em}
+.arch-services{background:#302d29;padding:85px 0}
+.arch-section-head{display:grid;grid-template-columns:1.2fr 1fr;align-items:end;gap:40px;margin-bottom:35px}
+.arch-section-head h2{margin:0}
+.arch-section-head>p{max-width:430px;color:#ddd1c3;line-height:1.65;font-size:18px;margin:0 0 5px}
+.arch-service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.arch-service-grid>a{position:relative;display:block;overflow:hidden}
+.arch-service-grid>a>div{position:absolute;inset:auto 0 0;padding:55px 22px 23px;background:linear-gradient(transparent,#171513ef);color:#fff}
+.arch-service-grid small{font-size:11px;color:#e4cba9;letter-spacing:.14em}
+.arch-service-grid h3{font-size:clamp(22px,2.6vw,38px);margin:7px 0 14px}
+.arch-service-grid span{font-size:13px;border-bottom:1px solid;padding-bottom:4px}
+.arch-service-links{display:flex;flex-wrap:wrap;gap:25px;margin-top:32px}
+.arch-philosophy{display:grid;grid-template-columns:.9fr 1fr;gap:clamp(40px,7vw,100px);align-items:center;padding-block:90px}
+.arch-philosophy-img{position:relative}
+.arch-philosophy-img picture{display:block;aspect-ratio:4/5;overflow:hidden}
+.arch-philosophy-img span{display:block;border-left:1px solid #d1b28a;padding:10px 14px;font-size:11px;letter-spacing:.15em;margin-top:16px}
+.arch-philosophy>div>p:not(.eyebrow){font-size:18px;line-height:1.7;color:#ddd1c3;max-width:550px}
+.ed-process{padding-block:35px 90px}
+.ed-process article{border-color:#a78b60}
+.ed-process article>span{color:#d1b28a}
+.ed-process article p{color:#ddd1c3}
+.arch-family{background:#dec5af;color:#211f1d}
+.arch-family .ed-family{padding-block:75px;grid-template-columns:1fr 1fr}
+.home-page .arch-family .eyebrow,.home-page .arch-family h2 em{color:#735338}
+.arch-family .ed-family img{grid-column:2;grid-row:1}
+.arch-family .ed-family>div{grid-column:1;grid-row:1}
+.home-page .crew-section{color:#f4eee5;padding-block:75px}
+.home-page .crew-section h2,.home-page .crew-section figcaption{color:#f4eee5}
+.home-page .ed-reviews{background:#302d29;color:#f4eee5}
+.home-page .ed-reviews blockquote{color:#f4eee5}
+.home-page .ed-review-controls button{border-color:#a78b60;color:#f4eee5}
+.home-page .ed-cta{background:#181715;text-align:center;border-bottom:3px solid #c8a16e}
+.home-page .ed-cta h2{color:#f4eee5}
+.ref-footer{background:#181715!important;color:#f4eee5!important;border-top:1px solid #62584d}
+.ref-footer h2,.ref-footer strong,.ref-footer .ref-brand small,.ref-footer a,.ref-footer p,.ref-footer span{color:#f4eee5!important}
+.ref-footer-bottom{background:#181715!important}
+@media(max-width:800px){.home-page .ed-hero{min-height:540px}.home-page .ed-hero::after{background:#191715a6}.arch-showcase-head{align-items:start;flex-direction:column}.arch-photo-strip{grid-template-columns:repeat(4,75%);overflow-x:auto;scroll-snap-type:x mandatory}.arch-photo-strip>a{scroll-snap-align:start}.arch-services{padding:58px 0}.arch-section-head,.arch-philosophy{grid-template-columns:1fr;gap:25px}.arch-service-grid{grid-template-columns:1fr;gap:14px}.arch-service-grid picture{aspect-ratio:5/4}.arch-philosophy{padding-block:58px}.ed-process{padding-block:10px 60px}.arch-family .ed-family{display:flex;flex-direction:column;padding-block:52px}.arch-family .ed-family img{order:2}.home-page .crew-section{padding-block:55px}.home-page .ed-cta .ed-text{margin:15px 0 0;display:block}.ref-header #main-nav{background:#211f1d!important}}

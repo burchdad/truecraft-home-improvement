@@ -6,6 +6,8 @@ export const business = {
   tel: "tel:+19032750361",
   base: "Tyler, Texas",
   established: "2021",
+  facebook: "https://www.facebook.com/p/TrueCraft-Home-Improvements-100063467111862/",
+  googleProfile: "https://maps.app.goo.gl/Kw2LZEqgUFz26bkq5",
   reviewDate: "October 19, 2026",
   reviewsUrl: "https://www.google.com/maps/place/TrueCraft+Home+Improvements+LLC/@32.212331,-95.555003,10z/data=!4m8!3m7!1s0x88e565b767eb47b7:0xecf931e13c3ce431!8m2!3d32.212331!4d-95.555003!9m1!1b1!16s%2Fg%2F11yfdxvk3k?hl=en&entry=ttu",
   maps: "https://www.google.com/maps/place/TrueCraft+Home+Improvements+LLC/@32.212331,-95.555003,10z/data=!3m1!4b1!4m6!3m5!1s0x88e565b767eb47b7:0xecf931e13c3ce431!8m2!3d32.212331!4d-95.555003!16s%2Fg%2F11yfdxvk3k?hl=en&entry=ttu",

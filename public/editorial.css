@@ -344,3 +344,16 @@ body:not(.home-page){--ink:#242622;--paper:#f7f4ee;--ref-bg:#f7f4ee;--ref-tint:#
 .arch-kitchen-tools button:not([hidden]){background:transparent;color:#e0c7ae;border:1px solid #85735f;min-height:44px;min-width:44px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}
 .arch-finish-visual .arch-kitchen-disclaimer{font-size:11px;letter-spacing:.04em;color:#c4b6a7}
 @media(max-width:800px){.arch-finish-study{margin-top:24px}.arch-kitchen-viewport{aspect-ratio:4/3}}
+
+/* Film duet — balanced text, opposite angled portrait reels, staggered heights. */
+.arch-feature-film{overflow:hidden;padding-block:clamp(60px,7vw,110px)}
+.arch-film-layout.arch-film-duet{grid-template-columns:minmax(0,1fr) minmax(260px,1.55fr) minmax(0,1fr);gap:clamp(22px,3.6vw,54px);align-items:center}
+.arch-film-duet .arch-film-copy{text-align:center;align-self:center}
+.arch-film-duet .arch-film-copy h2{font-size:clamp(37px,4.1vw,66px);line-height:1.06}
+.arch-film-duet .arch-film-copy>p:not(.eyebrow){margin:0 auto 25px;max-width:400px}
+.arch-film-duet .arch-film-media{width:100%;max-width:295px;position:relative;isolation:isolate}
+.arch-film-duet .arch-film-left{transform:translateY(-19px) rotate(-5deg)}
+.arch-film-duet .arch-film-right{transform:translateY(24px) rotate(5deg)}
+.arch-film-duet .arch-film-media iframe,.arch-film-duet .arch-film-media video{display:block;width:100%;height:auto;aspect-ratio:9/16;border:0;box-shadow:0 22px 55px #0007;background:#211f1d;object-fit:contain}
+.arch-film-fallback{display:table;color:#ddc7af!important;font-size:11px;margin:9px auto 0;text-decoration:underline!important;text-underline-offset:3px}
+@media(max-width:800px){.arch-film-layout.arch-film-duet{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 20px;padding-inline:10px}.arch-film-duet .arch-film-copy{grid-column:1/-1;grid-row:1}.arch-film-duet .arch-film-left{grid-row:2;grid-column:1;transform:translateY(-6px) rotate(-3deg)}.arch-film-duet .arch-film-right{grid-row:2;grid-column:2;transform:translateY(11px) rotate(3deg)}.arch-film-duet .arch-film-copy h2{font-size:clamp(36px,7vw,52px)}}

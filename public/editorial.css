@@ -408,3 +408,14 @@ body:not(.home-page){--ink:#242622;--paper:#f7f4ee;--ref-bg:#f7f4ee;--ref-tint:#
 .consultation-page .form-panel .button:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:800px){.tc-concierge{right:12px;bottom:72px}.tc-concierge-launch{min-height:48px;padding:10px 13px;font-size:13px}.tc-concierge-panel{max-height:min(650px,calc(100dvh - 165px));width:min(370px,calc(100vw - 24px))}.tc-concierge-head{padding:12px 14px}.tc-concierge-body{padding:12px}.tc-concierge-question{padding:9px 12px}.tc-concierge-footer{padding:5px 12px}.consultation-page .page-intro{margin-bottom:22px}}
 @media(max-width:800px) and (max-height:610px){.tc-concierge-body{min-height:72px}.tc-concierge-head h2{font-size:23px!important}.tc-concierge-head{padding:8px 12px}.tc-concierge-question{padding:6px 12px}.tc-concierge-footer{display:none}}
+
+/* Verified social profile links — lightweight icons, no tracking widgets. */
+.ref-header-social{display:grid;place-items:center;min-width:42px;min-height:44px;color:#e0c7ae!important;border:1px solid #665744}
+.ref-header-social:hover,.ref-header-social:focus-visible{color:#211f1d!important;background:#e0c7ae;border-color:#e0c7ae}
+.ref-footer .ref-social-links{margin-top:20px;display:flex;flex-wrap:wrap;gap:9px 15px}
+.ref-footer .ref-social-links h2{width:100%;margin:0 0 3px;font-family:'Source Sans 3',Arial,sans-serif!important;font-size:11px!important;letter-spacing:.14em;text-transform:uppercase;color:#d1b28a!important}
+.ref-footer .ref-social-links a{display:inline-flex;align-items:center;gap:5px;min-height:44px;font-size:13px;color:#e0c7ae!important}
+.ref-footer .ref-social-links a span{color:inherit!important}
+.ref-footer .ref-social-links svg{width:18px;height:18px;flex:none}
+.arch-video-follow{margin-top:20px;color:#e0c7ae!important}
+@media(max-width:1200px){.ref-header-social{display:none}}

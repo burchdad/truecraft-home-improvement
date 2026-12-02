@@ -107,28 +107,33 @@ if (filters) {
 
 const reviewCarousel = document.querySelector('.ed-review-carousel');
 if (reviewCarousel) {
-  const slides = [...reviewCarousel.querySelectorAll('.ed-review-slide')];
-  const controls = reviewCarousel.querySelector('.ed-review-controls');
-  const play = reviewCarousel.querySelector('[data-review-play]');
-  const status = reviewCarousel.querySelector('[data-review-status]');
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let current = 0, timer, running = !reducedMotion.matches;
-  function displayReview(index, announce = false) {
-    current = (index + slides.length) % slides.length;
-    slides.forEach((slide, i) => { slide.hidden = i !== current; });
-    if (announce) status.textContent = `Review ${current + 1} of ${slides.length}`;
-  }
-  function stop() { clearInterval(timer); }
-  function restart() { stop(); if (running && !reviewCarousel.matches(':hover, :focus-within')) timer = setInterval(() => displayReview(current+1), 8000); }
-  function toggleLabel() { play.textContent = running ? 'Pause' : 'Play'; play.setAttribute('aria-label', running ? 'Pause reviews' : 'Play reviews'); }
-  if (slides.length > 1) {
-    controls.hidden = false; displayReview(0); toggleLabel(); restart();
-    controls.querySelectorAll('[data-review-move]').forEach(button=>button.addEventListener('click',()=>displayReview(current+Number(button.dataset.reviewMove),true)));
-    play.addEventListener('click',()=>{running=!running;toggleLabel();restart();});
-    ['mouseenter','focusin'].forEach(e=>reviewCarousel.addEventListener(e,stop));
-    ['mouseleave','focusout'].forEach(e=>reviewCarousel.addEventListener(e,()=>queueMicrotask(restart)));
-    reducedMotion.addEventListener('change',e=>{if(e.matches){running=false;toggleLabel();stop();}});
-  }
+  const viewport=reviewCarousel.querySelector('.ed-review-slides');
+  const slides=[...viewport.children];
+  const controls=reviewCarousel.querySelector('.ed-review-controls');
+  const play=reviewCarousel.querySelector('[data-review-play]');
+  const status=reviewCarousel.querySelector('[data-review-status]');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const rail=document.createElement('div');rail.className='ed-review-rail';
+  slides.forEach(slide=>rail.append(slide));
+  const clones=slides.map(slide=>{const clone=slide.cloneNode(true);clone.setAttribute('aria-hidden','true');rail.append(clone);return clone;});
+  viewport.append(rail);viewport.classList.add('ed-review-ready');
+  let position=0,step=1,period=1,visible=false,running=!reduced.matches,last=0,manual=null,drag=null;
+  const wrap=x=>((x%period)+period)%period;
+  function draw(){rail.style.transform='translate3d('+(-wrap(position))+'px,0,0)';}
+  function measure(){const previous=step;const n=viewport.clientWidth>=960?3:viewport.clientWidth>=580?2:1;viewport.style.setProperty('--review-card-width',Math.floor((viewport.clientWidth-16*(n-1))/n)+'px');step=slides[1].offsetLeft-slides[0].offsetLeft||slides[0].offsetWidth;period=clones[0].offsetLeft-slides[0].offsetLeft||step*slides.length;position=wrap(position/Math.max(1,previous)*step);draw();}
+  function label(){play.textContent=running?'Pause':'Play';play.setAttribute('aria-label',running?'Pause reviews':'Play reviews');}
+  function move(direction){const target=Math.round(position/step)*step+direction*step;manual={from:position,target,start:performance.now()};if(reduced.matches){position=target;manual=null;draw();}status.textContent='Review '+((Math.round(target/step)%slides.length+slides.length)%slides.length+1)+' of '+slides.length;}
+  function frame(now){const delta=Math.min((now-(last||now))/1000,.05);last=now;if(manual){const t=Math.min(1,(now-manual.start)/450);position=manual.from+(manual.target-manual.from)*(1-Math.pow(1-t,3));if(t===1){position=wrap(position);manual=null;}draw();}else if(running&&visible&&!document.hidden&&!drag&&!viewport.matches(':hover, :focus-within')){position=wrap(position+20*delta);draw();}requestAnimationFrame(frame);}
+  controls.hidden=false;measure();label();requestAnimationFrame(frame);
+  controls.querySelectorAll('[data-review-move]').forEach(button=>button.addEventListener('click',()=>move(Number(button.dataset.reviewMove))));
+  play.addEventListener('click',()=>{running=!running;label();});
+  viewport.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(e.key==='ArrowRight'?1:-1);}});
+  viewport.addEventListener('pointerdown',e=>{if(e.button!==0)return;manual=null;drag={x:e.clientX,y:e.clientY,position,id:e.pointerId,moved:false};});
+  viewport.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.abs(dx)>7&&Math.abs(dx)>Math.abs(dy)){drag.moved=true;viewport.setPointerCapture(e.pointerId);}if(drag.moved){position=wrap(drag.position-dx);draw();e.preventDefault();}});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(name=>viewport.addEventListener(name,()=>{drag=null;}));
+  reduced.addEventListener('change',e=>{if(e.matches){running=false;manual=null;label();}});
+  if('ResizeObserver' in window)new ResizeObserver(measure).observe(viewport);else window.addEventListener('resize',measure);
+  if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;},{threshold:0.1}).observe(viewport);else visible=true;
 }
 
 const projectCarousel = document.querySelector('.arch-showcase');

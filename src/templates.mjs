@@ -29,7 +29,7 @@ export const escape = (s) =>
   );
 export function photo(id, { hero = false, full = false } = {}) {
   const p = photos.find((p) => p.id === id);
-  return `<picture><source type="image/webp" srcset="${p.widths.map((w) => `/images/${p.slug}-${w}.webp ${w}w`).join(", ")}" sizes="${full ? "100vw" : "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 600px"}"><img src="/images/${p.slug}.jpg" alt="${escape(p.alt)}" width="${p.width}" height="${p.height}" ${hero ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'} decoding="async"></picture>`;
+  return `<picture${p.framing ? ` class="photo-framed photo-framed-${p.framing}"` : ""}>${p.widths.length ? `<source type="image/webp" srcset="${p.widths.map((w) => `/images/${p.slug}-${w}.webp ${w}w`).join(", ")}" sizes="${full ? "100vw" : "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 600px"}">` : ""}<img src="/images/${p.slug}.jpg" alt="${escape(p.alt)}" width="${p.width}" height="${p.height}" ${hero ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'} decoding="async"></picture>`;
 }
 const cta = (label = "Call TrueCraft for an estimate") =>
   `<a class="button" href="${b.tel}">${label} <span aria-hidden="true">↗</span></a>`;
@@ -43,15 +43,15 @@ function gallery(items, filter = false) {
 }
 const proof = () =>
   `<div class="proof wrap"><a href="${b.reviewsUrl}" class="rating"><strong>Google reviews</strong><span>Read homeowner experiences <span aria-hidden="true">↗</span></span></a><div><strong>Our service area</strong><span>${coverageText}</span></div><div><strong>Established 2021</strong><span>TrueCraft Home Improvements</span></div></div>`;
-function home() { return editorialHome();
+function home() { return editorialHome(photo);
 }
 function servicesPage() {
   // These are existing, source-indexed TrueCraft photographs, not reference crops.
   const serviceImages = {
-    "kitchen-updates": [1139, "kitchen"],
-    "bathroom-updates": [1173, "bath"],
+    "kitchen-updates": [10, "kitchen"],
+    "bathroom-updates": [1170, "bath"],
     "drywall-interior-improvements": [1131, "hammer"],
-    "porches-decks": [1056, "home"],
+    "porches-decks": [3001, "home"],
     "fencing-wood-staining": [1040, "fence"],
   };
   return `<div class="reference-design services-overview"><section class="services-intro"><div class="ref-wrap"><nav aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true"> / </span><span>Services</span></nav><p class="ref-eyebrow">WHAT WE DO</p><h1>Make more of your home.</h1><p class="ref-intro">Kitchen and bathroom updates, interior improvements, and outdoor projects serving ${coverageText}.</p></div></section><div class="ref-wrap services-collections">${serviceGroups.map(s => `<section id="${s.id}" class="services-category" aria-labelledby="${s.id}-heading"><div class="services-category-heading"><h2 id="${s.id}-heading">${s.name}</h2><p>${s.copy}</p></div><div class="services-card-grid">${servicePages.filter(p => p.group === s.id).map(p => {

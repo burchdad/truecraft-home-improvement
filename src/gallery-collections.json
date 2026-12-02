@@ -1,38 +1,61 @@
 {
   "categories": [
     {
-      "slug": "fencing",
-      "title": "Fencing & gates",
-      "cover": 1035
+      "slug": "bathrooms",
+      "title": "Bathrooms",
+      "cover": 1170
+    },
+    {
+      "slug": "kitchens",
+      "title": "Kitchens",
+      "cover": 10
     },
     {
       "slug": "outdoors",
       "title": "Porches & exteriors",
-      "cover": 1060
-    },
-    {
-      "slug": "kitchens",
-      "title": "Kitchens"
-    },
-    {
-      "slug": "bathrooms",
-      "title": "Bathrooms"
+      "cover": 3001
     },
     {
       "slug": "interiors",
       "title": "Interior details"
     },
     {
-      "slug": "concrete",
-      "title": "Concrete",
-      "cover": 1009
+      "slug": "fencing",
+      "title": "Fencing & gates",
+      "cover": 1035
     },
     {
       "slug": "commercial",
       "title": "Commercial spaces"
+    },
+    {
+      "slug": "concrete",
+      "title": "Concrete",
+      "cover": 1009
     }
   ],
   "groups": [
+    {
+      "category": "kitchens",
+      "title": "White cabinetry and island kitchen",
+      "description": "White cabinet fronts, patterned countertops, black appliances, an island and wood-look flooring create a bright, practical kitchen.",
+      "slug": "white-cabinetry-and-island-kitchen",
+      "photos": [
+        10
+      ]
+    },
+    {
+      "category": "outdoors",
+      "title": "Screened porch and raised deck",
+      "description": "A screened outdoor living space with a vaulted wood ceiling, skylight and ceiling fan. Photos show the seating area, open gray deck, white railings and exterior stairs, as well as the elevated screened enclosure.",
+      "slug": "screened-porch-and-raised-deck",
+      "photos": [
+        3001,
+        3004,
+        3002,
+        3003
+      ]
+    },
     {
       "category": "fencing",
       "title": "Privacy fence beside a gray house",
@@ -601,14 +624,14 @@
     {
       "category": "bathrooms",
       "title": "Marble-look shower and bath",
-      "description": "Matching views of a tiled shower, pebble-style floor, niches and a window-side bathtub.",
+      "description": "Marble-look wall tile, pebble-style shower floor, a recessed niche, bench and glass enclosure. Additional views show the separate window-side bathtub and surrounding bathroom finishes.",
       "slug": "marble-look-shower-and-bath",
       "photos": [
+        1170,
+        1167,
         1171,
         1166,
         1169,
-        1167,
-        1170,
         1172
       ]
     },

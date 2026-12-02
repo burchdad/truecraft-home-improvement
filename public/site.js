@@ -104,3 +104,29 @@ if (filters) {
       `${count} photographs shown.`;
   });
 }
+
+const reviewCarousel = document.querySelector('.ed-review-carousel');
+if (reviewCarousel) {
+  const slides = [...reviewCarousel.querySelectorAll('.ed-review-slide')];
+  const controls = reviewCarousel.querySelector('.ed-review-controls');
+  const play = reviewCarousel.querySelector('[data-review-play]');
+  const status = reviewCarousel.querySelector('[data-review-status]');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0, timer, running = !reducedMotion.matches;
+  function displayReview(index, announce = false) {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => { slide.hidden = i !== current; });
+    if (announce) status.textContent = `Review ${current + 1} of ${slides.length}`;
+  }
+  function stop() { clearInterval(timer); }
+  function restart() { stop(); if (running && !reviewCarousel.matches(':hover, :focus-within')) timer = setInterval(() => displayReview(current+1), 8000); }
+  function toggleLabel() { play.textContent = running ? 'Pause' : 'Play'; play.setAttribute('aria-label', running ? 'Pause reviews' : 'Play reviews'); }
+  if (slides.length > 1) {
+    controls.hidden = false; displayReview(0); toggleLabel(); restart();
+    controls.querySelectorAll('[data-review-move]').forEach(button=>button.addEventListener('click',()=>displayReview(current+Number(button.dataset.reviewMove),true)));
+    play.addEventListener('click',()=>{running=!running;toggleLabel();restart();});
+    ['mouseenter','focusin'].forEach(e=>reviewCarousel.addEventListener(e,stop));
+    ['mouseleave','focusout'].forEach(e=>reviewCarousel.addEventListener(e,()=>queueMicrotask(restart)));
+    reducedMotion.addEventListener('change',e=>{if(e.matches){running=false;toggleLabel();stop();}});
+  }
+}

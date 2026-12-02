@@ -42,3 +42,14 @@ picture.photo-framed-landscape img,.collection-photo picture.photo-framed-landsc
 .ed-hero{min-height:clamp(540px,63vh,690px)}
 .ed-intro{padding-block:72px}
 @media(max-width:800px){.ed-hero{min-height:540px}.ed-intro{padding-block:48px}.ed-premium-grid picture.photo-framed img{top:-42%}}
+
+/* Precisely frame the supplied photo-viewer images: original pixels remain intact. */
+picture.photo-framed{aspect-ratio:878/1172}
+picture.photo-framed-landscape{aspect-ratio:878/660}
+picture.photo-framed img,.collection-photo picture.photo-framed img,.supporting-grid picture.photo-framed img,.ref-service-photo picture.photo-framed img{top:-35.2%}
+picture.photo-framed-landscape img,.collection-photo picture.photo-framed-landscape img,.supporting-grid picture.photo-framed-landscape img{top:-101.2%}
+.collection-card picture.photo-framed{aspect-ratio:4/3}
+.collection-card picture.photo-framed img{top:-101%}
+.ed-premium-grid picture.photo-framed{aspect-ratio:4/5}
+.ed-premium-grid picture.photo-framed img{top:-41%}
+.collection-project>.collection-photo>picture.photo-framed-portrait,.collection-project>figure>.collection-photo>picture.photo-framed-portrait{max-width:600px;margin-inline:auto}

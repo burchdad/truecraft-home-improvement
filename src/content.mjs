@@ -170,6 +170,15 @@ export const routes = [
 
 export const servicePages = [
   {
+    slug: "handyman", group: "interiors", title: "Handyman services", photo: 24,
+    description: "Handyman services in Tyler, TX and East Texas. Discuss drywall repairs, interior updates, porch and deck concerns, and wood projects with Bo.",
+    intro: "Looking for a handyman in Tyler, TX? TrueCraft Home Improvements helps homeowners discuss repairs and improvements, from drywall and interior updates to outdoor wood projects.",
+    heading: "Get your home repair list moving",
+    copy: "Start with the repairs or updates you have in mind. TrueCraft can discuss drywall damage, interior improvements, porch and deck concerns, fencing and wood staining. Share the condition of each area and your priorities so Bo can determine whether the work is a fit.",
+    details: ["Drywall: describe holes, cracks or damaged walls and ceilings.", "Interior improvements: identify the trim, flooring or room details you want to discuss.", "Outdoor projects: share concerns about existing decking, stairs, railings or fencing.", "Provide your town or ZIP, approximate dimensions and preferred timing."],
+    question: "Can I combine several smaller home improvement tasks?", answer: "Share your full list with Bo. TrueCraft can review which tasks are a fit, discuss scope and provide an estimate based on the work involved. Availability and pricing are confirmed separately."
+  },
+  {
     slug: "kitchen-updates", group: "kitchens-bathrooms", title: "Kitchen updates", photo: 10,
     description: `Plan kitchen remodeling and updates with TrueCraft, serving ${coverageText}. Explore kitchen photos and discuss scope, materials and an estimate.`,
     intro: `Start with what you want to change about the kitchen you use every day. TrueCraft works with homeowners on kitchen updates in ${coverageText}.`,

@@ -40,15 +40,30 @@ test('architectural preview separates actual work from design inspiration',()=>{
  const videos=render("/project-videos/");
  assert.match(videos,/Mineola, TX project/);
  assert.match(html,/href="\/project-videos\/"/);
- assert.equal((html.match(/facebook\.com\/plugins\/video/g)||[]).length,1);
+ assert.equal((html.match(/facebook\.com\/plugins\/video/g)||[]).length,0);
  assert.match(html,/arch-film-duet/);
  assert.doesNotMatch(html,/class="arch-reels"/);
  assert.equal((html.match(/data-arch-compare/g)||[]).length,2);
- assert.equal((videos.match(/<iframe /g)||[]).length,9);
+ assert.equal((videos.match(/<iframe /g)||[]).length,7);
  assert.match(videos,/arch-video-link-grid/);
  for(const id of ["1473817854588241","1691032528827902","1443268424279454","1564976528255590"]) assert.ok(!videos.includes(encodeURIComponent("https://www.facebook.com/reel/"+id)));
- assert.ok(html.includes(encodeURIComponent("https://www.facebook.com/reel/4583349265309375")));
- for(const id of ["4583349265309375","2236097357327030","1141588791600390","1473817854588241","1691032528827902","1443268424279454","1670630617515170","1505507871082794","1571312287295353","1564976528255590","26326647770330239","2521029998315316","1324458256183042"]) assert.ok(videos.includes("https://www.facebook.com/reel/"+id));
+ assert.doesNotMatch(html,/4583349265309375/);
+ assert.doesNotMatch(videos,/4583349265309375/);
+ assert.match(html,/truecraft-field-tour\.mp4/);
+ assert.match(videos,/truecraft-field-tour\.mp4/);
+ for(const id of ["2236097357327030","1141588791600390","1473817854588241","1691032528827902","1443268424279454","1670630617515170","1505507871082794","1571312287295353","1564976528255590","26326647770330239","2521029998315316","1324458256183042"]) assert.ok(videos.includes("https://www.facebook.com/reel/"+id));
  assert.match(html,/href="\/areas\//);
- for(const asset of ['public/videos/truecraft-shower-tour.mp4','public/images/truecraft-concept-kitchen.webp','public/images/truecraft-shower-video-poster.webp','public/images/truecraft-service-kitchen-concept.webp']) assert.ok(fs.existsSync(new URL('../'+asset,import.meta.url)));
+ for(const asset of ['public/videos/truecraft-field-tour.mp4','public/videos/truecraft-shower-tour.mp4','public/images/truecraft-concept-kitchen.webp','public/images/truecraft-shower-video-poster.webp','public/images/truecraft-service-kitchen-concept.webp']) assert.ok(fs.existsSync(new URL('../'+asset,import.meta.url)));
+});
+
+test('client-requested gallery removals and shower priority',()=>{
+ const bathrooms=collections.groups.filter(g=>g.category==='bathrooms');
+ assert.equal(bathrooms[0].slug,'marble-look-shower-and-bath');
+ assert.equal(bathrooms.length,8);
+ assert.ok(!bathrooms.some(g=>g.photos.includes(1151)));
+ assert.ok(!collections.groups.some(g=>g.slug==='privacy-fence-beside-a-gray-house'));
+ const rendered=render('/our-work/bathrooms/');
+ assert.ok(rendered.indexOf('id="marble-look-shower-and-bath"')<rendered.indexOf('id="compact-light-bathroom"'));
+ assert.doesNotMatch(rendered,/project-151-compact-light-bathroom/);
+ assert.doesNotMatch(render('/our-work/fencing/'),/privacy-fence-beside-a-gray-house/);
 });

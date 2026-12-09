@@ -58,17 +58,6 @@
     },
     {
       "category": "fencing",
-      "title": "Privacy fence beside a gray house",
-      "description": "Wood panels and a metal-framed gate beside gray siding.",
-      "slug": "privacy-fence-beside-a-gray-house",
-      "photos": [
-        1012,
-        1014,
-        1013
-      ]
-    },
-    {
-      "category": "fencing",
       "title": "Capped fence and driveway gates",
       "description": "Capped wood panels, driveway gates and supporting frame details.",
       "slug": "capped-fence-and-driveway-gates",
@@ -570,12 +559,35 @@
     },
     {
       "category": "bathrooms",
-      "title": "Compact light bathroom",
-      "description": "A light bathroom with a dark vanity and white fixtures.",
-      "slug": "compact-light-bathroom",
+      "title": "Marble-look shower and bath",
+      "description": "Marble-look wall tile, pebble-style shower floor, a recessed niche, bench and glass enclosure. Additional views show the separate window-side bathtub and surrounding bathroom finishes.",
+      "slug": "marble-look-shower-and-bath",
       "photos": [
-        1151,
-        1152
+        1170,
+        1167,
+        1171,
+        1166,
+        1169,
+        1172
+      ]
+    },
+    {
+      "category": "bathrooms",
+      "title": "Shower with dark wood trim",
+      "description": "Two views of a white shower enclosure beside dark wood trim.",
+      "slug": "shower-with-dark-wood-trim",
+      "photos": [
+        1160,
+        1161
+      ]
+    },
+    {
+      "category": "bathrooms",
+      "title": "Corner shower",
+      "description": "A curved shower enclosure in a light-colored bathroom.",
+      "slug": "corner-shower",
+      "photos": [
+        1159
       ]
     },
     {
@@ -592,21 +604,21 @@
     },
     {
       "category": "bathrooms",
-      "title": "Corner shower",
-      "description": "A curved shower enclosure in a light-colored bathroom.",
-      "slug": "corner-shower",
+      "title": "Double vanity",
+      "description": "Two views of a light double vanity and wall mirror.",
+      "slug": "double-vanity",
       "photos": [
-        1159
+        1173,
+        1174
       ]
     },
     {
       "category": "bathrooms",
-      "title": "Shower with dark wood trim",
-      "description": "Two views of a white shower enclosure beside dark wood trim.",
-      "slug": "shower-with-dark-wood-trim",
+      "title": "Compact light bathroom",
+      "description": "A light bathroom with a dark vanity and white fixtures.",
+      "slug": "compact-light-bathroom",
       "photos": [
-        1160,
-        1161
+        1152
       ]
     },
     {
@@ -623,35 +635,11 @@
     },
     {
       "category": "bathrooms",
-      "title": "Marble-look shower and bath",
-      "description": "Marble-look wall tile, pebble-style shower floor, a recessed niche, bench and glass enclosure. Additional views show the separate window-side bathtub and surrounding bathroom finishes.",
-      "slug": "marble-look-shower-and-bath",
-      "photos": [
-        1170,
-        1167,
-        1171,
-        1166,
-        1169,
-        1172
-      ]
-    },
-    {
-      "category": "bathrooms",
       "title": "Bathroom floor detail",
       "description": "A close view of patterned flooring during work.",
       "slug": "bathroom-floor-detail",
       "photos": [
         1168
-      ]
-    },
-    {
-      "category": "bathrooms",
-      "title": "Double vanity",
-      "description": "Two views of a light double vanity and wall mirror.",
-      "slug": "double-vanity",
-      "photos": [
-        1173,
-        1174
       ]
     },
     {

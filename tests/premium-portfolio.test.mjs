@@ -62,11 +62,31 @@ test('architectural preview separates actual work from design inspiration',()=>{
 test('client-requested gallery removals and shower priority',()=>{
  const bathrooms=collections.groups.filter(g=>g.category==='bathrooms');
  assert.equal(bathrooms[0].slug,'marble-look-shower-and-bath');
- assert.equal(bathrooms.length,8);
+ assert.equal(bathrooms.length,6);
  assert.ok(!bathrooms.some(g=>g.photos.includes(1151)));
  assert.ok(!collections.groups.some(g=>g.slug==='privacy-fence-beside-a-gray-house'));
  const rendered=render('/our-work/bathrooms/');
  assert.ok(rendered.indexOf('id="marble-look-shower-and-bath"')<rendered.indexOf('id="compact-light-bathroom"'));
  assert.doesNotMatch(rendered,/project-151-compact-light-bathroom/);
  assert.doesNotMatch(render('/our-work/fencing/'),/privacy-fence-beside-a-gray-house/);
+});
+
+test('flooring-only projects have their own gallery and all gallery images link directly to full photographs',()=>{
+ const floor=collections.groups.filter(g=>g.category==='flooring');
+ assert.equal(floor.length,4);
+ const matching=floor.find(g=>g.slug==='bathroom-flooring-and-fixtures');
+ assert.deepEqual(matching.photos,[1165,1162,1164,1163]);
+ for(const id of [1165,1162,1164,1163,1168]) assert.ok(!collections.groups.filter(g=>g.category==='bathrooms').some(g=>g.photos.includes(id)));
+ const rendered=render('/our-work/flooring/');
+ assert.match(rendered,/id="bathroom-flooring-and-fixtures"/);
+ assert.match(rendered,/id="hallway-flooring"/);
+ assert.match(rendered,/class="collection-photo" href="\/images\/[^"]+\.jpg" aria-label="View full photograph: [^"]+"/);
+ assert.doesNotMatch(rendered,/>View full photo[^<]*</);
+ assert.doesNotMatch(render('/our-work/bathrooms/'),/id="bathroom-flooring-and-fixtures"/);
+ for(const category of collections.categories) {
+  const gallery=render('/our-work/'+category.slug+'/');
+  assert.match(gallery,/class="collection-photo" href="\/images\/[^"]+\.jpg" aria-label="View full photograph: [^"]+"/);
+  assert.doesNotMatch(gallery,/>View full photo[^<]*</);
+ }
+ assert.match(render('/our-work/'),/href="\/our-work\/flooring\/"/);
 });

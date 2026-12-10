@@ -1289,3 +1289,7 @@ footer {
 .consent-field input[type="checkbox"] { width: 1.25rem; min-width: 1.25rem; height: 1.25rem; margin-top: .15rem; padding: 0; }
 #estimate-status { margin-top: 1rem; }
 
+
+/* Full-resolution gallery links remain directly clickable and keyboard accessible. */
+.gallery .photo-link{cursor:zoom-in}
+.gallery .photo-link:focus-visible{outline:3px solid #916324;outline-offset:4px}

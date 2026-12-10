@@ -20,6 +20,11 @@
       "title": "Interior details"
     },
     {
+      "slug": "flooring",
+      "title": "Flooring",
+      "cover": 1163
+    },
+    {
       "slug": "fencing",
       "title": "Fencing & gates",
       "cover": 1035
@@ -431,7 +436,7 @@
       ]
     },
     {
-      "category": "interiors",
+      "category": "flooring",
       "title": "Room flooring",
       "description": "Wood-look flooring in a room with an exterior door.",
       "slug": "room-flooring",
@@ -440,7 +445,7 @@
       ]
     },
     {
-      "category": "interiors",
+      "category": "flooring",
       "title": "Hallway flooring",
       "description": "Wood-look flooring along a narrow hall.",
       "slug": "hallway-flooring",
@@ -622,9 +627,9 @@
       ]
     },
     {
-      "category": "bathrooms",
-      "title": "Bathroom flooring and fixtures",
-      "description": "Light wood-look flooring, horizontal wall panels and a compact sink.",
+      "category": "flooring",
+      "title": "Wood-look flooring installations",
+      "description": "Wood-look flooring installation photographs, including views around existing bathroom fixtures and adjoining doorway. These photographs highlight flooring work, not bathroom remodeling.",
       "slug": "bathroom-flooring-and-fixtures",
       "photos": [
         1165,
@@ -634,9 +639,9 @@
       ]
     },
     {
-      "category": "bathrooms",
-      "title": "Bathroom floor detail",
-      "description": "A close view of patterned flooring during work.",
+      "category": "flooring",
+      "title": "Patterned flooring detail",
+      "description": "A close view of patterned flooring during installation.",
       "slug": "bathroom-floor-detail",
       "photos": [
         1168

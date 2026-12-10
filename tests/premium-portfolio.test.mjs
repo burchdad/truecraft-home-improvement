@@ -26,7 +26,7 @@ test('new project galleries show real supplied photographs and accessible direct
 
 test('architectural preview separates actual work from design inspiration',()=>{
  const html=render('/');
- assert.match(html,/truecraft-shower-tour\.mp4/);
+ assert.match(html,/truecraft-finished-porch\.mp4/);
  assert.match(html,/interior-work-in-progress/);
  assert.match(html,/project-118-living-room-with-built-in-shelving/);
  assert.match(html,/different viewpoints/);
@@ -51,9 +51,12 @@ test('architectural preview separates actual work from design inspiration',()=>{
  assert.doesNotMatch(videos,/4583349265309375/);
  assert.match(html,/truecraft-field-tour\.mp4/);
  assert.match(videos,/truecraft-field-tour\.mp4/);
+ assert.match(videos,/truecraft-finished-porch\.mp4/);
+ assert.match(videos,/truecraft-shower-tour\.mp4/);
+ assert.ok(videos.indexOf("truecraft-finished-porch.mp4")<videos.indexOf("truecraft-field-tour.mp4"));
  for(const id of ["2236097357327030","1141588791600390","1473817854588241","1691032528827902","1443268424279454","1670630617515170","1505507871082794","1571312287295353","1564976528255590","26326647770330239","2521029998315316","1324458256183042"]) assert.ok(videos.includes("https://www.facebook.com/reel/"+id));
  assert.match(html,/href="\/areas\//);
- for(const asset of ['public/videos/truecraft-field-tour.mp4','public/videos/truecraft-shower-tour.mp4','public/images/truecraft-concept-kitchen.webp','public/images/truecraft-shower-video-poster.webp','public/images/truecraft-service-kitchen-concept.webp']) assert.ok(fs.existsSync(new URL('../'+asset,import.meta.url)));
+ for(const asset of ['public/videos/truecraft-finished-porch.mp4','public/videos/truecraft-field-tour.mp4','public/videos/truecraft-shower-tour.mp4','public/images/truecraft-concept-kitchen.webp','public/images/truecraft-shower-video-poster.webp','public/images/truecraft-service-kitchen-concept.webp']) assert.ok(fs.existsSync(new URL('../'+asset,import.meta.url)));
 });
 
 test('client-requested gallery removals and shower priority',()=>{

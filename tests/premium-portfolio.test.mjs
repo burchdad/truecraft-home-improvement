@@ -90,3 +90,35 @@ test('flooring-only projects have their own gallery and all gallery images link 
  }
  assert.match(render('/our-work/'),/href="\/our-work\/flooring\/"/);
 });
+
+test("featured project videos have real posters and streaming-friendly MP4s on both pages",()=>{
+
+ for(const route of ["/","/project-videos/"]){
+
+  const html=render(route);
+
+  for(const slug of ["finished-porch","field-tour"]){
+
+   assert.ok(html.includes(`preload="none" poster="/images/truecraft-${slug}-poster.webp"`));
+
+   assert.ok(html.includes(`/videos/truecraft-${slug}.mp4?v=20261223`));
+
+   assert.ok(fs.statSync(new URL(`../public/images/truecraft-${slug}-poster.webp`,import.meta.url)).size>1000);
+
+   const fd=fs.openSync(new URL(`../public/videos/truecraft-${slug}.mp4`,import.meta.url),"r");
+
+   const header=Buffer.alloc(1024*1024);
+
+   try {fs.readSync(fd,header,0,header.length,0);} finally {fs.closeSync(fd);}
+
+   const moov=header.indexOf("moov"),mdat=header.indexOf("mdat");
+
+   assert.ok(moov>=0 && mdat>moov,`${slug} metadata must precede media`);
+
+   assert.ok(header.includes("avc1"),`${slug} must use H.264`);
+
+  }
+
+ }
+
+});

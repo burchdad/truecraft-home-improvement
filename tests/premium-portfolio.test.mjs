@@ -133,6 +133,7 @@ test('new covered porch gallery uses supplied aerial photographs and links from 
  assert.ok(render('/services/porches-decks/').includes('/request-estimate/'));
  const gallery=render('/our-work/outdoors/');
  assert.match(gallery,/id="covered-backyard-porch-metal-roof"/);
+ assert.match(gallery,/href="\/request-estimate\/">Request an estimate for your own porch or patio/);
  for(const id of group.photos){
   const p=photos.find(p=>p.id===id);
   assert.ok(p.alt.length>15);

@@ -206,7 +206,7 @@ export const servicePages = [
     question: "Should I describe damage before asking about a finish?", answer: "Yes. Explain what you see and whether it has happened before. That context helps the project conversation; the appropriate scope must be assessed before work is agreed."
   },
   {
-    slug: "porches-decks", group: "exteriors", title: "Porches & decks", photo: 3001,
+    slug: "porches-decks", group: "exteriors", title: "Porches & decks", photo: 3011,
     description: `Explore porch and deck projects with TrueCraft, serving ${coverageText}. Discuss your outdoor space, ideas and project scope.`,
     intro: `Talk with TrueCraft about the porch or deck you have in mind for your home in ${coverageText}.`,
     heading: "Think through how you use your outdoor space",

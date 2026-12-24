@@ -2372,5 +2372,41 @@
       878
     ],
     "framing": "portrait"
+  },
+  {
+    "id": 3011,
+    "slug": "covered-porch-drone-overview",
+    "width": 1280,
+    "height": 720,
+    "alt": "Aerial rear view of a brick home with a metal-roofed covered porch and black support posts.",
+    "widths": [
+      480,
+      960,
+      1280
+    ]
+  },
+  {
+    "id": 3012,
+    "slug": "covered-porch-drone-roof-detail",
+    "width": 1280,
+    "height": 720,
+    "alt": "Overhead view of the covered porch metal roof where it meets the existing shingle roof.",
+    "widths": [
+      480,
+      960,
+      1280
+    ]
+  },
+  {
+    "id": 3013,
+    "slug": "covered-porch-drone-side-view",
+    "width": 1280,
+    "height": 720,
+    "alt": "Angled drone view of the porch metal roof, black posts and concrete patio beside the brick house.",
+    "widths": [
+      480,
+      960,
+      1280
+    ]
   }
 ]

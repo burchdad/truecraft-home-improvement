@@ -122,3 +122,21 @@ test("featured project videos have real posters and streaming-friendly MP4s on b
  }
 
 });
+
+test('new covered porch gallery uses supplied aerial photographs and links from service and home',()=>{
+ const photos=JSON.parse(fs.readFileSync(new URL('../src/photos.json',import.meta.url)));
+ const group=collections.groups.find(g=>g.slug==='covered-backyard-porch-metal-roof');
+ assert.deepEqual(group.photos,[3011,3012,3013]);
+ const link='/our-work/outdoors/#covered-backyard-porch-metal-roof';
+ assert.ok(render('/').includes(link));
+ assert.ok(render('/services/porches-decks/').includes(link));
+ assert.ok(render('/services/porches-decks/').includes('/request-estimate/'));
+ const gallery=render('/our-work/outdoors/');
+ assert.match(gallery,/id="covered-backyard-porch-metal-roof"/);
+ for(const id of group.photos){
+  const p=photos.find(p=>p.id===id);
+  assert.ok(p.alt.length>15);
+  assert.ok(gallery.includes(`/images/${p.slug}.jpg`));
+  for(const name of [`${p.slug}.jpg`, ...p.widths.map(w=>`${p.slug}-${w}.webp`)]) assert.ok(fs.existsSync(new URL('../public/images/'+name,import.meta.url)));
+ }
+});
